@@ -38,7 +38,7 @@ const CONFIG = {
     { n: 22, w: "wide", c: "Deep thoughts, steady eyes" },
     { n: 4,  w: "tall", c: "Suited up and sharp" },
     { n: 13, w: "tall", c: "Still waters, quiet shadows" },
-    { n: 7,  w: "sq",   c: "Exploring forts, one selfie at a time" }
+    { n: 7,  w: "sq",   c: "Exploring forts" }
   ],
   stickers: ["✨", "🌙", "🌟", "🔥", "💫", "😎", "🎉", "📸", "🌈", "💛"],
   // 💌 Family wishes — written in each person's voice. Swap in their REAL words (voice notes, texts) anytime.
@@ -48,14 +48,14 @@ const CONFIG = {
     { who: "Mummy", role: "Mother", emoji: "👩", c: "#ff7eb6",
       t: ["Mera bachcha, mera Anany. 19 saal ho gaye, but to me you are still the baby I rocked to sleep.", "Eat on time, sleep on time, and call me even when you have nothing to say. 😄", "I pray for you every single morning. May God keep every worry away from you and fill your life with happiness.", "You are my greatest blessing. Happy Birthday, jaan. ❤️"] },
     { who: "Bhaiya", role: "Elder Brother", emoji: "🧑", c: "#f6c453",
-      t: ["Oye Anany, 19 already?! Still feels like yesterday I was stealing your chocolates and then blaming you for it. 😂", "Jokes aside: I'm proud of you, more than I ever show. You've turned into a really good human.", "Whatever you're chasing, go get it. I've got your back, always. And yes, the treat is on me today.", "Happy Birthday, chhote. Bhai hai na. 🤜🤛"] }
+      t: ["Oye mote, 19 already?! Still feels like yesterday I was giving you random punches and then blaming you for starting it.😂", "Jokes aside: I'm proud of you, more than I ever show. You've turned into a really good human.", "Whatever you're chasing, go get it. I've got your back, always. And yes, the treat is on me today.", "Happy Birthday, chhote. Bhai hai na. 🤜🤛"] }
   ],
   reasons: ["Your smile changes the whole room.", "You're braver than you think.", "You're loyal to the people you love.", "You keep growing without losing yourself.", "Your curiosity never switches off.", "You make ordinary days brighter.", "You stand up for what's right.", "Your dreams are worth chasing.", "You're stronger than your worst day.", "You make your family complete.", "Your determination is a superpower.", "You care more than you let on.", "Your style is all your own.", "You're allowed to be a work in progress.", "You make people proud without even trying.", "Your future is genuinely exciting.", "You show up for people.", "You're a better human every year.", "You're simply, wonderfully Anany."],
   finale: [
     { t: "Happy Birthday, Anany!", c: "l" },
     { t: "19 years of you. 19 reasons to celebrate.", c: "l" },
     { t: "Whatever you dream of this year, go get it. We'll be cheering from the front row.", c: "l s" },
-    { t: "With love, {from} ❤️", c: "l s" }
+    { t: "- With love ❤️", c: "l s" }
   ]
 };
 
@@ -155,14 +155,14 @@ $("#letterBox").innerHTML = CONFIG.letter.map(p => `<p>${p.split(" ").map(w => `
 $("#stats").innerHTML = `
   <div class="glass stat rv"><b id="ageY">–</b><span>Years of Anany</span></div>
   <div class="glass stat rv"><b id="ageD">–</b><span>Days on this planet</span></div>
-  <div class="glass stat live rv"><div class="clk"><div><b id="ageH">--</b><small>hours</small></div><i>:</i><div><b id="ageM">--</b><small>minutes</small></div><i>:</i><div><b id="ageS">--</b><small>seconds</small></div></div><span>…and counting, live, since 11:15 PM · 11 Dec 2007<br><em id="ageT"></em></span></div>`;
+  <div class="glass stat live rv"><div class="clk"><div><b id="ageH">--</b><small>hours</small></div><i>:</i><div><b id="ageM">--</b><small>minutes</small></div><i>:</i><div><b id="ageS">--</b><small>seconds</small></div></div><span>since 11:15 PM · 11 Dec 2007<br><em id="ageT"></em></span></div>`;
 { const dob = new Date(CONFIG.dob), p2 = n => String(n).padStart(2, "0");
   const tick = () => {
     const now = new Date(), ms = now - dob, d = Math.floor(ms / 864e5), rem = ms - d * 864e5;
     let y = now.getFullYear() - dob.getFullYear(); const bd = new Date(now.getFullYear(), 11, 11); if (now < new Date(bd.getFullYear(), 11, 11)) y--;
     $("#ageY").textContent = y; $("#ageD").textContent = d.toLocaleString("en-IN");
     $("#ageH").textContent = p2(Math.floor(rem / 36e5)); $("#ageM").textContent = p2(Math.floor(rem % 36e5 / 6e4)); $("#ageS").textContent = p2(Math.floor(rem % 6e4 / 1e3));
-    $("#ageT").textContent = `${Math.floor(ms / 36e5).toLocaleString("en-IN")} hours lived so far`;
+    $("#ageT").textContent = `${Math.floor(ms / 36e5).toLocaleString("en-IN")} hours 💫 `;
   };
   tick(); setInterval(tick, 1000); }
 const FROM = ["translate(-120vw,0) rotate(-40deg)", "translate(120vw,0) rotate(40deg)", "translate(0,-90vh) rotate(180deg) scale(.3)", "translate(0,90vh) rotate(-200deg)", "scale(0) rotate(540deg)", "perspective(600px) rotateY(100deg) scale(.5)", "translate(-60vw,-60vh) rotate(90deg) scale(2)", "translate(60vw,60vh) rotate(-90deg) scale(.2)"];
@@ -276,8 +276,10 @@ function build3D() {
     for (let k = 0; k < 4; k++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: smokeTex, transparent: true, depthWrite: false })); s.position.copy(c.g.position).add(new THREE.Vector3((Math.random() - .5) * .1, .85 + k * .12, (Math.random() - .5) * .1)); s.scale.set(.25, .25, 1); s.userData = { v: .012 + Math.random() * .01, l: 1 }; cake.add(s); smoke.push(s); }
     if (!left) done();
   }
-  function done() { sfx("win"); const r = stage.getBoundingClientRect(); confetti(r.left + r.width / 2, r.top + r.height / 3, 180); [0, 450, 900, 1350].forEach(t => setTimeout(firework, t)); toast("🎉 Happy Birthday, Anany!"); partyPopper(2); $("#mic").hidden = true; $("#replay").hidden = $("#relight").hidden = false; setTimeout(openFinale, 2200); }
-  $("#relight").onclick = () => { candles.forEach(c => { c.on = true; c.f.visible = true; }); left = 19; label(); $("#mic").hidden = false; $("#replay").hidden = $("#relight").hidden = true; closeFin(); };
+  function done() { sfx("win"); const r = stage.getBoundingClientRect(); confetti(r.left + r.width / 2, r.top + r.height / 3, 180); [0, 450, 900, 1350].forEach(t => setTimeout(firework, t)); toast("🎉 Happy Birthday, Anany!"); partyPopper(2); $("#blowAll").hidden = $("#mic").hidden = true; $("#replay").hidden = $("#relight").hidden = false; setTimeout(openFinale, 2200); }
+  const blowAll = () => { sfx("puff"); candles.forEach((c, i) => c.on && setTimeout(() => blowOne(i), i * 90)); };
+  $("#blowAll").onclick = blowAll;
+  $("#relight").onclick = () => { candles.forEach(c => { c.on = true; c.f.visible = true; }); left = 19; label(); $("#blowAll").hidden = $("#mic").hidden = false; $("#replay").hidden = $("#relight").hidden = true; closeFin(); };
   $("#mic").onclick = async () => {
     try {
       const st = await navigator.mediaDevices.getUserMedia({ audio: true }), ac = new (window.AudioContext || window.webkitAudioContext)(), an = ac.createAnalyser(); an.fftSize = 512; ac.createMediaStreamSource(st).connect(an); const buf = new Uint8Array(an.fftSize); toast("🎤 Now blow on your mic!");
@@ -321,20 +323,15 @@ async function initCake() {
 function fallback2D() {
   const stage = $("#cake3d"); stage.classList.remove("nogl"); const old = $("#cakeCv"), cv = old.cloneNode(); old.replaceWith(cv);
   const x = cv.getContext("2d"), on = Array(19).fill(true); let left = 19, w = 0, h = 0, vis = true, sm = [];
-  $("#zin").hidden = $("#zout").hidden = true; $("#cake .sub").textContent = "Tap a candle to blow it out, or blow into your mic.";
+  $("#zin").hidden = $("#zout").hidden = $("#mic").hidden = true; $("#cake .sub").textContent = "Tap a candle to blow it out, or use the big button.";
   const size = () => { const d = Math.min(devicePixelRatio, 2); w = stage.clientWidth; h = stage.clientHeight; cv.width = w * d; cv.height = h * d; cv.style.width = w + "px"; cv.style.height = h + "px"; x.setTransform(d, 0, 0, d, 0, 0); };
   new ResizeObserver(size).observe(stage); size();
   const cp = i => i < 10 ? [w * (.36 + .28 * i / 9), h * .3] : [w * (.38 + .24 * (i - 10) / 8), h * .37];
   const tier = (cx, y, tw, th, c1, c2) => { const g = x.createLinearGradient(0, y, 0, y + th); g.addColorStop(0, c1); g.addColorStop(1, c2); x.fillStyle = g; x.beginPath(); x.roundRect(cx - tw / 2, y, tw, th, 14); x.fill(); x.fillStyle = "#fff4e0"; for (let k = 0; k < 9; k++) { x.beginPath(); x.arc(cx - tw / 2 + tw * (k + .5) / 9, y + 4, tw / 24, 0, Math.PI); x.fill(); } };
   const label = () => $("#candleCount").textContent = left ? `${left} candle${left > 1 ? "s" : ""} to go` : "All 19 out. Your wish is on its way! 🌟";
-  const blow = i => { if (!on[i]) return; on[i] = false; left--; label(); sfx("puff"); const [px, py] = cp(i); sm.push({ x: px, y: py - 20, l: 1 }); if (!left) { sfx("win"); const r = stage.getBoundingClientRect(); confetti(r.left + r.width / 2, r.top + r.height / 3, 180); [0, 450, 900].forEach(t => setTimeout(firework, t)); partyPopper(2); toast("🎉 Happy Birthday, Anany!"); $("#mic").hidden = true; $("#replay").hidden = $("#relight").hidden = false; setTimeout(openFinale, 2200); } };
-  $("#mic").onclick = async () => {
-    try {
-      const st = await navigator.mediaDevices.getUserMedia({ audio: true }), ac = new (window.AudioContext || window.webkitAudioContext)(), an = ac.createAnalyser(); an.fftSize = 512; ac.createMediaStreamSource(st).connect(an); const buf = new Uint8Array(an.fftSize); toast("🎤 Now blow on your mic!");
-      const tick = () => { an.getByteTimeDomainData(buf); let s = 0; for (const v of buf) s += ((v - 128) / 128) ** 2; if (Math.sqrt(s / buf.length) > .2) on.map((c, i) => c ? i : -1).filter(i => i >= 0).slice(0, 3).forEach(blow); left > 0 ? requestAnimationFrame(tick) : (st.getTracks().forEach(t => t.stop()), ac.close()); }; tick();
-    } catch (e) { toast("Mic not available. Tap the candles instead!"); }
-  };
-  $("#relight").onclick = () => { on.fill(true); left = 19; label(); $("#mic").hidden = false; $("#replay").hidden = $("#relight").hidden = true; closeFin(); };
+  const blow = i => { if (!on[i]) return; on[i] = false; left--; label(); sfx("puff"); const [px, py] = cp(i); sm.push({ x: px, y: py - 20, l: 1 }); if (!left) { sfx("win"); const r = stage.getBoundingClientRect(); confetti(r.left + r.width / 2, r.top + r.height / 3, 180); [0, 450, 900].forEach(t => setTimeout(firework, t)); partyPopper(2); toast("🎉 Happy Birthday, Anany!"); $("#blowAll").hidden = true; $("#replay").hidden = $("#relight").hidden = false; setTimeout(openFinale, 2200); } };
+  $("#blowAll").onclick = () => { sfx("puff"); on.forEach((o, i) => o && setTimeout(() => blow(i), i * 90)); };
+  $("#relight").onclick = () => { on.fill(true); left = 19; label(); $("#blowAll").hidden = false; $("#replay").hidden = $("#relight").hidden = true; closeFin(); };
   cv.addEventListener("pointerup", e => { const r = cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top; let b = -1, bd = 26; on.forEach((o, i) => { if (!o) return; const [cx, cy] = cp(i), d = Math.hypot(px - cx, py - cy + 14); if (d < bd) { bd = d; b = i; } }); if (b >= 0) blow(b); });
   new IntersectionObserver(es => vis = es[0].isIntersecting).observe(stage);
   const cols = ["#ff7eb6", "#ffe9a8", "#9bd7ff", "#c58bff"];

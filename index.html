@@ -36,7 +36,7 @@
     <span class="w name" style="--i:3">Anany</span>
   </h1>
   <button id="enter" class="btn">Enter the Celebration</button>
-  <p class="hint">🎧 Sound on for the full experience · 🎈 Pop the balloons!</p>
+  <p class="hint">🎈 Pop the balloons!</p>
 </section>
 
 <main id="main" hidden>
@@ -69,10 +69,11 @@
   <p class="sub">Your cake, in 3D. Drag to turn it. Close your eyes, make a wish, then tap a candle or blow into your mic.</p>
   <div class="stage" id="cake3d">
     <canvas id="cakeCv" aria-label="3D birthday cake with 19 candles"></canvas>
-    <p class="nogltxt">3D isn't supported on this device. Tap a candle or blow into your mic.</p>
+    <p class="nogltxt">3D isn't supported on this device. Use the buttons below to blow out the candles.</p>
   </div>
   <p id="candleCount" aria-live="polite">19 candles to go</p>
   <div class="row">
+    <button id="blowAll" class="btn">Blow them all 🌬️</button>
     <button id="mic" class="btn ghost">🎤 Blow with mic</button>
     <button id="zin" class="btn ghost sm" aria-label="Zoom in">＋</button>
     <button id="zout" class="btn ghost sm" aria-label="Zoom out">－</button>
