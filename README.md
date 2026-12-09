@@ -18,7 +18,7 @@ assets/vendor   three.min.js  (3D engine, bundled so it works offline / on GitHu
 |---|---|
 | Signature / footer / finale name | `CONFIG.from` (default "The ones who are always yours") |
 | Letter | `CONFIG.letter` |
-| Photos | Just drop `photo13.jpg`, `photo14.png` … into `assets/images/` (numbered, no gaps over 10). They appear automatically. Optional captions: `CONFIG.captions` by number |
+| Photos | `CONFIG.photos` (list of photo number, layout and caption, already shuffled). Files live in `assets/images/photoN.jpg` |
 | Birth moment (live counters) | `CONFIG.dob` (default `2007-12-11T23:15:00+05:30`) |
 | Family wishes | `CONFIG.wishes` (each has `who`, `role`, `emoji`, and a list `t` of chat bubbles — replace with their real words) |
 | 19 reasons, finale text | `CONFIG.reasons`, `CONFIG.finale` |

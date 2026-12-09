@@ -147,3 +147,19 @@ h3{font:500 1.3rem var(--serif);color:#e3d6ff}.sub{color:var(--mut);margin-botto
 .stat b{font-variant-numeric:tabular-nums}
 @media(min-width:700px){.stat.live{grid-column:auto}.clk{gap:.2rem}.clk div{min-width:3.2rem}.clk b{font-size:2.2rem}.stats{align-items:stretch}}
 @media(min-width:1000px){.clk b{font-size:2.6rem}.clk div{min-width:3.8rem}}
+
+/* v7: glowing moon (mobile-first), reversible scroll reveals */
+#moon{position:fixed;z-index:0;top:calc(3.6rem + env(safe-area-inset-top));right:9vw;width:clamp(78px,24vw,160px);aspect-ratio:1;border-radius:50%;pointer-events:none;translate:0 var(--my,0px);
+background:radial-gradient(circle at 34% 30%,#fffef6 0,#fbf1c9 38%,#e6d49a 78%,#cdb878 100%);
+box-shadow:0 0 24px 6px rgba(255,244,200,.55),0 0 80px 26px rgba(246,196,83,.28),0 0 190px 80px rgba(160,120,255,.2);
+animation:moonGlow 5s ease-in-out infinite alternate,moonFloat 16s ease-in-out infinite alternate}
+#moon:before{content:"";position:absolute;inset:0;border-radius:50%;
+background:radial-gradient(circle at 62% 28%,rgba(150,130,80,.3) 0 7%,transparent 8%),radial-gradient(circle at 30% 58%,rgba(150,130,80,.28) 0 11%,transparent 12%),radial-gradient(circle at 66% 66%,rgba(150,130,80,.25) 0 8%,transparent 9%),radial-gradient(circle at 46% 82%,rgba(150,130,80,.2) 0 5%,transparent 6%),radial-gradient(circle at 22% 28%,rgba(150,130,80,.2) 0 5%,transparent 6%);opacity:.8}
+#moon:after{content:"";position:absolute;inset:-45%;border-radius:50%;background:radial-gradient(circle,rgba(255,240,190,.18),transparent 62%);animation:moonHalo 6s ease-in-out infinite alternate}
+@keyframes moonGlow{to{box-shadow:0 0 34px 10px rgba(255,244,200,.7),0 0 110px 40px rgba(246,196,83,.38),0 0 230px 100px rgba(160,120,255,.26)}}
+@keyframes moonFloat{from{transform:translateY(0)}to{transform:translateY(10px)}}
+@keyframes moonHalo{from{opacity:.55;transform:scale(.95)}to{opacity:1;transform:scale(1.08)}}
+@media(min-width:700px){#moon{top:5rem;right:12vw}}
+.foot{padding:2rem 1rem 6rem}
+/* letter words reverse smoothly when scrolling back up */
+.ph.rv:not(.on) button{transition-duration:.6s,.4s,.35s}

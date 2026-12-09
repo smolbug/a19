@@ -17,7 +17,7 @@
 </head>
 <body class="locked">
 <a class="skip" href="#main">Skip to content</a>
-<canvas id="bg" aria-hidden="true"></canvas><canvas id="fx" aria-hidden="true"></canvas>
+<canvas id="bg" aria-hidden="true"></canvas><div id="moon" aria-hidden="true"></div><canvas id="fx" aria-hidden="true"></canvas>
 <div id="glow" aria-hidden="true"></div><div id="prog" aria-hidden="true"></div>
 <div id="popCount" class="glass" hidden></div><div id="balloons" aria-hidden="true"></div>
 
@@ -41,7 +41,7 @@
 
 <main id="main" hidden>
 <section id="letter" class="sec">
-  <h2>A letter for you</h2>
+  <h2>A blessing for you</h2>
   <article class="glass letter" id="letterBox"></article>
   <div class="stats" id="stats"></div>
 </section>
@@ -69,11 +69,10 @@
   <p class="sub">Your cake, in 3D. Drag to turn it. Close your eyes, make a wish, then tap a candle or blow into your mic.</p>
   <div class="stage" id="cake3d">
     <canvas id="cakeCv" aria-label="3D birthday cake with 19 candles"></canvas>
-    <p class="nogltxt">3D isn't supported on this device. Use the buttons below to blow out the candles.</p>
+    <p class="nogltxt">3D isn't supported on this device. Tap a candle or blow into your mic.</p>
   </div>
   <p id="candleCount" aria-live="polite">19 candles to go</p>
   <div class="row">
-    <button id="blowAll" class="btn">Blow them all 🌬️</button>
     <button id="mic" class="btn ghost">🎤 Blow with mic</button>
     <button id="zin" class="btn ghost sm" aria-label="Zoom in">＋</button>
     <button id="zout" class="btn ghost sm" aria-label="Zoom out">－</button>
@@ -82,10 +81,7 @@
   </div>
 </section>
 
-<footer class="foot">
-  <button id="share" class="btn gold">Share this celebration 🔗</button>
-  <p class="sub">Made with ❤️ by <span id="madeBy"></span></p>
-</footer>
+<div class="foot" aria-hidden="true"></div>
 </main>
 
 <div id="finale" role="dialog" aria-modal="true" aria-label="Final surprise" hidden>

@@ -8,23 +8,39 @@ const CONFIG = {
   music: "assets/music/birthday-song.mp3",
   letter: [
     "Dear Anany,",
-    "Nineteen. It sounds like just another number, but it's really a doorway. You walked up to it as one person, and you're stepping through as someone a little taller, a little wiser and a lot more yourself.",
-    "This little corner of the internet was built for you, to say the things that are sometimes hard to say out loud: you matter, you are loved, and the people around you are proud of who you are becoming.",
-    "Take your time. Pop a few balloons. Browse the frames of you. Then make a wish on your cake, because you've earned every single candle on it.",
-    "May this year bring bigger dreams, braver choices, better days and people who always have your back. We'll be cheering, loudly, from the front row.",
-    "Happy Birthday, Anany. ❤️"
+    "On this special day, may the universe wrap you in its softest light. May every step you take this year land on brighter ground, and every dream you carry find the wings it deserves.",
+    "May you always have good health, a peaceful mind and a heart full of courage. May success follow your hard work, and may you never lose the kindness that makes you who you are.",
+    "May the moon watch over your nights and the sun bless your mornings. May every door you knock on open wide, and may the people who truly love you always stay close.",
+    "You carry the blessings of your family and the prayers of everyone who loves you. Walk tall, stay humble, and keep smiling.",
+    "Happy Birthday, Anany. May you be blessed always. ❤️"
   ],
-  // 📸 Photos are auto-detected: just drop files named photo1, photo2, photo3 … (.jpg/.jpeg/.png/.webp) into assets/images/
-  maxPhotos: 80,
-  // Optional captions by photo number. Any photo without one gets a fun caption automatically.
-  captions: {
-    1: "Main character. Loading…", 2: "Kurta on. Aura maxed.", 3: "Hills called. He answered. Touch grass: ✅",
-    4: "Tilak, folded arms, full confidence", 5: "Holi hai! Colours: 1, Shirt: 0", 6: "Same chaos, better lighting",
-    7: "Golden hour does what it wants", 8: "Staring into the future. Or the Wi-Fi router.", 9: "Blazer on. Suddenly CEO.",
-    10: "Where it all began: two kids, zero worries, infinite shararat", 11: "Mint tee, festival backdrop, full vibe", 12: "Studio mode: ON"
-  },
-  fallbackCaps: ["Another day, another frame", "Caught in 4K", "Candid, but make it cinematic", "Core memory unlocked", "Certified good vibes only", "Plot twist: still photogenic", "Main character moment", "Pose? Naturally.", "No filter needed", "Camera loves this one"],
-  stickers: ["✨", "🎬", "🌟", "🔥", "💫", "😎", "🎉", "📸", "🌈", "💛"],
+  // 📸 The 23 photos, already shuffled. w = layout (wide / tall / sq), c = caption
+  photos: [
+    { n: 18, w: "tall", c: "Rooted in tradition, glowing with joy" },
+    { n: 5,  w: "tall", c: "Golden hour, golden heart" },
+    { n: 12, w: "wide", c: "Studio mode: on" },
+    { n: 15, w: "tall", c: "A gentle soul, and a bunny who agrees" },
+    { n: 8,  w: "tall", c: "Cool mode: activated" },
+    { n: 2,  w: "sq",   c: "Partners in crime, since forever" },
+    { n: 21, w: "wide", c: "Small against the mountains, big in spirit" },
+    { n: 11, w: "tall", c: "Light through the lattice" },
+    { n: 23, w: "tall", c: "Quiet confidence" },
+    { n: 3,  w: "tall", c: "Young, serious, already stylish" },
+    { n: 14, w: "tall", c: "Eyes on the sky, aiming higher" },
+    { n: 16, w: "wide", c: "Chasing his own stars" },
+    { n: 9,  w: "tall", c: "That smile lights up everything" },
+    { n: 20, w: "tall", c: "Calm strength, like the stallion beside him" },
+    { n: 6,  w: "sq",   c: "Festival colours, calm smile" },
+    { n: 1,  w: "wide", c: "Where it all began" },
+    { n: 17, w: "tall", c: "Timeless" },
+    { n: 10, w: "tall", c: "Lost in thought, lit by fairy lights" },
+    { n: 19, w: "tall", c: "Festive and dignified" },
+    { n: 22, w: "wide", c: "Deep thoughts, steady eyes" },
+    { n: 4,  w: "tall", c: "Suited up and sharp" },
+    { n: 13, w: "tall", c: "Still waters, quiet shadows" },
+    { n: 7,  w: "sq",   c: "Exploring forts, one selfie at a time" }
+  ],
+  stickers: ["✨", "🌙", "🌟", "🔥", "💫", "😎", "🎉", "📸", "🌈", "💛"],
   // 💌 Family wishes — written in each person's voice. Swap in their REAL words (voice notes, texts) anytime.
   wishes: [
     { who: "Papa", role: "Father", emoji: "👨", c: "#4fc3f7",
@@ -78,7 +94,7 @@ const drawBg = t => {
   if (!RM) { if (Math.random() < .004) shoot.push({ x: Math.random() * W * .7, y: Math.random() * H * .4, l: 0 }); shoot = shoot.filter(s => s.l < 40); shoot.forEach(s => { s.l++; s.x += 12; s.y += 5; const g = bx.createLinearGradient(s.x, s.y, s.x - 90, s.y - 38); g.addColorStop(0, `rgba(255,233,168,${1 - s.l / 40})`); g.addColorStop(1, "transparent"); bx.globalAlpha = 1; bx.strokeStyle = g; bx.lineWidth = 2; bx.beginPath(); bx.moveTo(s.x, s.y); bx.lineTo(s.x - 90, s.y - 38); bx.stroke(); }); requestAnimationFrame(drawBg); }
 };
 sizeBg(); drawBg(0); addEventListener("resize", sizeBg);
-addEventListener("scroll", () => { scrollY = pageYOffset; const m = document.documentElement.scrollHeight - innerHeight; $("#prog").style.width = (m > 0 ? scrollY / m * 100 : 0) + "%"; }, { passive: true });
+addEventListener("scroll", () => { scrollY = pageYOffset; $("#moon").style.setProperty("--my", (-scrollY * .06) + "px"); const m = document.documentElement.scrollHeight - innerHeight; $("#prog").style.width = (m > 0 ? scrollY / m * 100 : 0) + "%"; }, { passive: true });
 addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; mx = e.clientX / W - .5; $("#glow").style.transform = `translate(${e.clientX + 999}px,${e.clientY}px)`; if (!RM && Math.random() < .3) { parts.push({ k: "f", x: e.clientX, y: e.clientY, vx: Math.random() - .5, vy: Math.random() * .6, c: "#ffe9a8", l: 28 }); go(); } });
 
 /* ---------- Confetti & fireworks ---------- */
@@ -151,15 +167,7 @@ $("#stats").innerHTML = `
   tick(); setInterval(tick, 1000); }
 const FROM = ["translate(-120vw,0) rotate(-40deg)", "translate(120vw,0) rotate(40deg)", "translate(0,-90vh) rotate(180deg) scale(.3)", "translate(0,90vh) rotate(-200deg)", "scale(0) rotate(540deg)", "perspective(600px) rotateY(100deg) scale(.5)", "translate(-60vw,-60vh) rotate(90deg) scale(2)", "translate(60vw,60vh) rotate(-90deg) scale(.2)"];
 const TAPE = ["#ffd86b", "#ff9ec7", "#8fd9ff", "#b9f2c1"], ROT = [-5, 3.5, -2.5, 5, -4, 2.5, -3, 4.5, -2, 3, -4.5, 2];
-CONFIG.photos = [];
-const EXTS = ["jpeg", "jpg", "png", "webp"];
-const probe = n => new Promise(res => { let k = 0; const t = () => { if (k >= EXTS.length) return res(null); const src = `assets/images/photo${n}.${EXTS[k++]}`, im = new Image(); im.onload = () => res({ n, src, w: im.naturalWidth, h: im.naturalHeight }); im.onerror = t; im.src = src; }; t(); });
-async function loadPhotos() {
-  const found = [];
-  for (let s = 1; s <= CONFIG.maxPhotos; s += 10) { const ok = (await Promise.all(Array.from({ length: 10 }, (_, i) => probe(s + i)))).filter(Boolean); found.push(...ok); if (!ok.length) break; }
-  CONFIG.photos = found.sort((a, b) => a.n - b.n).map((p, i) => { const r = p.w / p.h; return { src: p.src, cap: CONFIG.captions[p.n] || CONFIG.fallbackCaps[i % CONFIG.fallbackCaps.length], l: r > 1.25 ? "wide" : r < .95 ? "tall" : "sq", st: CONFIG.stickers[i % CONFIG.stickers.length] }; });
-  renderGallery();
-}
+CONFIG.photos = CONFIG.photos.map((p, i) => ({ src: `assets/images/photo${p.n}.jpg`, cap: p.c, l: p.w, st: CONFIG.stickers[i % CONFIG.stickers.length] }));
 function renderGallery() {
   $("#mas").innerHTML = CONFIG.photos.map((p, i) => `<figure class="ph ${p.l} rv" style="--from:${FROM[i % 8]};--r:${ROT[i % 12]}deg;--tp:${TAPE[i % 4]};--d:${(i % 3 * .12).toFixed(2)}s"><button data-i="${i}" aria-label="Open photo: ${p.cap}"><span class="pic"><img loading="lazy" decoding="async" src="${p.src}" alt="${p.cap}"></span><span class="cap">${p.cap}</span></button><i class="tape" aria-hidden="true"></i><i class="stk" aria-hidden="true">${p.st || ""}</i></figure>`).join("");
   $$(".ph button").forEach(b => b.onclick = () => { lastFocus = b; lb.hidden = false; showLb(+b.dataset.i); $("#lbClose").focus(); });
@@ -171,16 +179,14 @@ $("#wtabs").innerHTML = CONFIG.wishes.map((w, i) => `<button role="tab" aria-sel
   const mark = i => { wi = i; tabs.forEach((t, k) => t.setAttribute("aria-selected", k === i)); };
   tabs.forEach((t, i) => t.onclick = () => { mark(i); wall.children[i].scrollIntoView({ behavior: RM ? "auto" : "smooth", inline: "center", block: "nearest" }); });
   wall.addEventListener("scroll", () => { const i = Math.round(wall.scrollLeft / (wall.children[0].offsetWidth + 14)); if (i !== wi && tabs[i]) mark(i); }, { passive: true });
-  const wio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); } }), { threshold: .35, root: wall }); [...wall.children].forEach(c => wio.observe(c)); }
+  const wio = new IntersectionObserver(es => es.forEach(e => { e.target.classList.toggle("on", e.isIntersecting); }), { threshold: .35, root: wall }); [...wall.children].forEach(c => wio.observe(c)); }
 $("#rgrid").innerHTML = CONFIG.reasons.map((r, i) => `<div class="glass rs rv"><b>${i + 1}</b>${r}</div>`).join("");
-$("#madeBy").textContent = CONFIG.from;
-$("#share").onclick = async () => { const d = { title: "Happy 19th Birthday, Anany! 🎂", text: "Come celebrate Anany's birthday!", url: location.href }; try { navigator.share ? await navigator.share(d) : (await navigator.clipboard.writeText(location.href), toast("🔗 Link copied. Send it to everyone!")); } catch (e) {} };
 
 /* ---------- Lightbox (swipe + keys) ---------- */
 let li = 0, lastFocus; const lb = $("#lb");
 const showLb = i => { li = (i + CONFIG.photos.length) % CONFIG.photos.length; const p = CONFIG.photos[li], im = $("#lbImg"); im.src = p.src; im.alt = p.cap; $("#lbCap").textContent = `${li + 1}/${CONFIG.photos.length} · ${p.cap}`; };
 const closeLb = () => { lb.hidden = true; lastFocus && lastFocus.focus(); };
-loadPhotos();
+renderGallery();
 $("#lbClose").onclick = closeLb; $("#lbPrev").onclick = () => showLb(li - 1); $("#lbNext").onclick = () => showLb(li + 1); lb.onclick = e => e.target === lb && closeLb();
 let tx = 0; lb.addEventListener("touchstart", e => tx = e.touches[0].clientX, { passive: true });
 lb.addEventListener("touchend", e => { const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 50) showLb(li + (d < 0 ? 1 : -1)); });
@@ -199,11 +205,13 @@ addEventListener("keydown", e => { if (e.key === "Escape") { closeFin(); lb.hidd
 /* ---------- Scroll reveals + counters ---------- */
 function observe() {
   const io = window.__io = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return; const el = e.target; io.unobserve(el);
-    if (el.classList.contains("letter")) $$(".word", el).forEach((w, i) => setTimeout(() => w.classList.add("on"), RM ? 0 : i * 45));
-    el.classList.add("on"); const n = $("b[data-n]", el);
-    if (n) { const to = +n.dataset.n, t0 = performance.now(), tick = t => { const k = Math.min(1, (t - t0) / 1800); n.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))).toLocaleString(); k < 1 && requestAnimationFrame(tick); }; RM ? n.textContent = to.toLocaleString() : requestAnimationFrame(tick); }
-  }), { threshold: .2 });
+    const el = e.target, inV = e.isIntersecting;
+    if (el.classList.contains("letter")) {
+      (el._t || []).forEach(clearTimeout); el._t = [];
+      $$(".word", el).forEach((w, i) => { if (inV) el._t.push(setTimeout(() => w.classList.add("on"), RM ? 0 : i * 45)); else w.classList.remove("on"); });
+    }
+    el.classList.toggle("on", inV);
+  }), { threshold: .15 });
   $$(".rv,.letter").forEach(el => io.observe(el));
 }
 
@@ -268,10 +276,8 @@ function build3D() {
     for (let k = 0; k < 4; k++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: smokeTex, transparent: true, depthWrite: false })); s.position.copy(c.g.position).add(new THREE.Vector3((Math.random() - .5) * .1, .85 + k * .12, (Math.random() - .5) * .1)); s.scale.set(.25, .25, 1); s.userData = { v: .012 + Math.random() * .01, l: 1 }; cake.add(s); smoke.push(s); }
     if (!left) done();
   }
-  function done() { sfx("win"); const r = stage.getBoundingClientRect(); confetti(r.left + r.width / 2, r.top + r.height / 3, 180); [0, 450, 900, 1350].forEach(t => setTimeout(firework, t)); toast("🎉 Happy Birthday, Anany!"); partyPopper(2); $("#blowAll").hidden = $("#mic").hidden = true; $("#replay").hidden = $("#relight").hidden = false; setTimeout(openFinale, 2200); }
-  const blowAll = () => { sfx("puff"); candles.forEach((c, i) => c.on && setTimeout(() => blowOne(i), i * 90)); };
-  $("#blowAll").onclick = blowAll;
-  $("#relight").onclick = () => { candles.forEach(c => { c.on = true; c.f.visible = true; }); left = 19; label(); $("#blowAll").hidden = $("#mic").hidden = false; $("#replay").hidden = $("#relight").hidden = true; closeFin(); };
+  function done() { sfx("win"); const r = stage.getBoundingClientRect(); confetti(r.left + r.width / 2, r.top + r.height / 3, 180); [0, 450, 900, 1350].forEach(t => setTimeout(firework, t)); toast("🎉 Happy Birthday, Anany!"); partyPopper(2); $("#mic").hidden = true; $("#replay").hidden = $("#relight").hidden = false; setTimeout(openFinale, 2200); }
+  $("#relight").onclick = () => { candles.forEach(c => { c.on = true; c.f.visible = true; }); left = 19; label(); $("#mic").hidden = false; $("#replay").hidden = $("#relight").hidden = true; closeFin(); };
   $("#mic").onclick = async () => {
     try {
       const st = await navigator.mediaDevices.getUserMedia({ audio: true }), ac = new (window.AudioContext || window.webkitAudioContext)(), an = ac.createAnalyser(); an.fftSize = 512; ac.createMediaStreamSource(st).connect(an); const buf = new Uint8Array(an.fftSize); toast("🎤 Now blow on your mic!");
@@ -315,15 +321,20 @@ async function initCake() {
 function fallback2D() {
   const stage = $("#cake3d"); stage.classList.remove("nogl"); const old = $("#cakeCv"), cv = old.cloneNode(); old.replaceWith(cv);
   const x = cv.getContext("2d"), on = Array(19).fill(true); let left = 19, w = 0, h = 0, vis = true, sm = [];
-  $("#zin").hidden = $("#zout").hidden = $("#mic").hidden = true; $("#cake .sub").textContent = "Tap a candle to blow it out, or use the big button.";
+  $("#zin").hidden = $("#zout").hidden = true; $("#cake .sub").textContent = "Tap a candle to blow it out, or blow into your mic.";
   const size = () => { const d = Math.min(devicePixelRatio, 2); w = stage.clientWidth; h = stage.clientHeight; cv.width = w * d; cv.height = h * d; cv.style.width = w + "px"; cv.style.height = h + "px"; x.setTransform(d, 0, 0, d, 0, 0); };
   new ResizeObserver(size).observe(stage); size();
   const cp = i => i < 10 ? [w * (.36 + .28 * i / 9), h * .3] : [w * (.38 + .24 * (i - 10) / 8), h * .37];
   const tier = (cx, y, tw, th, c1, c2) => { const g = x.createLinearGradient(0, y, 0, y + th); g.addColorStop(0, c1); g.addColorStop(1, c2); x.fillStyle = g; x.beginPath(); x.roundRect(cx - tw / 2, y, tw, th, 14); x.fill(); x.fillStyle = "#fff4e0"; for (let k = 0; k < 9; k++) { x.beginPath(); x.arc(cx - tw / 2 + tw * (k + .5) / 9, y + 4, tw / 24, 0, Math.PI); x.fill(); } };
   const label = () => $("#candleCount").textContent = left ? `${left} candle${left > 1 ? "s" : ""} to go` : "All 19 out. Your wish is on its way! 🌟";
-  const blow = i => { if (!on[i]) return; on[i] = false; left--; label(); sfx("puff"); const [px, py] = cp(i); sm.push({ x: px, y: py - 20, l: 1 }); if (!left) { sfx("win"); const r = stage.getBoundingClientRect(); confetti(r.left + r.width / 2, r.top + r.height / 3, 180); [0, 450, 900].forEach(t => setTimeout(firework, t)); partyPopper(2); toast("🎉 Happy Birthday, Anany!"); $("#blowAll").hidden = true; $("#replay").hidden = $("#relight").hidden = false; setTimeout(openFinale, 2200); } };
-  $("#blowAll").onclick = () => { sfx("puff"); on.forEach((o, i) => o && setTimeout(() => blow(i), i * 90)); };
-  $("#relight").onclick = () => { on.fill(true); left = 19; label(); $("#blowAll").hidden = false; $("#replay").hidden = $("#relight").hidden = true; closeFin(); };
+  const blow = i => { if (!on[i]) return; on[i] = false; left--; label(); sfx("puff"); const [px, py] = cp(i); sm.push({ x: px, y: py - 20, l: 1 }); if (!left) { sfx("win"); const r = stage.getBoundingClientRect(); confetti(r.left + r.width / 2, r.top + r.height / 3, 180); [0, 450, 900].forEach(t => setTimeout(firework, t)); partyPopper(2); toast("🎉 Happy Birthday, Anany!"); $("#mic").hidden = true; $("#replay").hidden = $("#relight").hidden = false; setTimeout(openFinale, 2200); } };
+  $("#mic").onclick = async () => {
+    try {
+      const st = await navigator.mediaDevices.getUserMedia({ audio: true }), ac = new (window.AudioContext || window.webkitAudioContext)(), an = ac.createAnalyser(); an.fftSize = 512; ac.createMediaStreamSource(st).connect(an); const buf = new Uint8Array(an.fftSize); toast("🎤 Now blow on your mic!");
+      const tick = () => { an.getByteTimeDomainData(buf); let s = 0; for (const v of buf) s += ((v - 128) / 128) ** 2; if (Math.sqrt(s / buf.length) > .2) on.map((c, i) => c ? i : -1).filter(i => i >= 0).slice(0, 3).forEach(blow); left > 0 ? requestAnimationFrame(tick) : (st.getTracks().forEach(t => t.stop()), ac.close()); }; tick();
+    } catch (e) { toast("Mic not available. Tap the candles instead!"); }
+  };
+  $("#relight").onclick = () => { on.fill(true); left = 19; label(); $("#mic").hidden = false; $("#replay").hidden = $("#relight").hidden = true; closeFin(); };
   cv.addEventListener("pointerup", e => { const r = cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top; let b = -1, bd = 26; on.forEach((o, i) => { if (!o) return; const [cx, cy] = cp(i), d = Math.hypot(px - cx, py - cy + 14); if (d < bd) { bd = d; b = i; } }); if (b >= 0) blow(b); });
   new IntersectionObserver(es => vis = es[0].isIntersecting).observe(stage);
   const cols = ["#ff7eb6", "#ffe9a8", "#9bd7ff", "#c58bff"];
