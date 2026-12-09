@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Happy 19th Birthday, Anany 🎂</title>
+<meta name="description" content="A birthday experience made for Anany Bhardwaj.">
+<meta name="theme-color" content="#070614">
+<meta property="og:title" content="Happy 19th Birthday, Anany! 🎂"><meta property="og:description" content="A little universe, made for you.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,800;1,9..144,400&family=Caveat:wght@600&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="bg" aria-hidden="true"></canvas><canvas id="fx" aria-hidden="true"></canvas>
+<div id="glow" aria-hidden="true"></div><div id="prog" aria-hidden="true"></div>
+<div id="popCount" class="glass" hidden></div><div id="balloons" aria-hidden="true"></div>
+
+<aside id="dock" class="glass" aria-label="Music controls">
+  <button id="playBtn" aria-label="Play music">▶</button>
+  <button id="muteBtn" aria-label="Mute all sound">🔊</button>
+  <input id="vol" type="range" min="0" max="1" step="0.05" value="0.5" aria-label="Music volume">
+</aside>
+
+<section id="intro" class="hero" aria-labelledby="title">
+  <p class="whisper">Today, the whole sky is lit up for you.</p>
+  <h1 id="title">
+    <span class="w" style="--i:0">Happy</span>
+    <span class="w big" style="--i:1">19<sup>th</sup></span>
+    <span class="w" style="--i:2">Birthday</span>
+    <span class="w name" style="--i:3">Anany</span>
+  </h1>
+  <button id="enter" class="btn">Enter the Celebration</button>
+  <p class="hint">🎧 Sound on for the full experience · 🎈 Pop the balloons!</p>
+</section>
+
+<main id="main" hidden>
+<section id="letter" class="sec">
+  <h2>A letter for you</h2>
+  <article class="glass letter" id="letterBox"></article>
+  <div class="stats" id="stats"></div>
+</section>
+
+<section id="gallery" class="sec wide">
+  <h2>Frames of you</h2>
+  <p class="sub">A scrapbook of the legend. Tap any polaroid to open it.</p>
+  <div class="mas" id="mas"></div>
+</section>
+
+<section id="wishes" class="sec wide">
+  <h2>Wishes for you</h2>
+  <p class="sub">Three people who love you the most. Tap a name or swipe →</p>
+  <div class="wtabs" id="wtabs" role="tablist" aria-label="Choose who's wish to read"></div>
+  <div class="wall" id="wall" tabindex="0" role="region" aria-label="Birthday wishes"></div>
+</section>
+
+<section id="reasons" class="sec">
+  <h2>19 things that make you, you</h2>
+  <div class="rgrid" id="rgrid"></div>
+</section>
+
+<section id="cake" class="sec">
+  <h2>Make a wish</h2>
+  <p class="sub">Your cake, in 3D. Drag to turn it. Close your eyes, make a wish, then tap a candle or blow into your mic.</p>
+  <div class="stage" id="cake3d">
+    <canvas id="cakeCv" aria-label="3D birthday cake with 19 candles"></canvas>
+    <p class="nogltxt">3D isn't supported on this device. Use the buttons below to blow out the candles.</p>
+  </div>
+  <p id="candleCount" aria-live="polite">19 candles to go</p>
+  <div class="row">
+    <button id="blowAll" class="btn">Blow them all 🌬️</button>
+    <button id="mic" class="btn ghost">🎤 Blow with mic</button>
+    <button id="zin" class="btn ghost sm" aria-label="Zoom in">＋</button>
+    <button id="zout" class="btn ghost sm" aria-label="Zoom out">－</button>
+    <button id="relight" class="btn ghost" hidden>🔥 Relight</button>
+    <button id="replay" class="btn gold" hidden>💌 Read the message again</button>
+  </div>
+</section>
+
+<footer class="foot">
+  <button id="share" class="btn gold">Share this celebration 🔗</button>
+  <p class="sub">Made with ❤️ by <span id="madeBy"></span></p>
+</footer>
+</main>
+
+<div id="finale" role="dialog" aria-modal="true" aria-label="Final surprise" hidden>
+  <button id="closeFinale" class="x" aria-label="Close">✕</button>
+  <div id="finaleText"></div>
+</div>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <button class="x" id="lbClose" aria-label="Close">✕</button>
+  <button class="nav l" id="lbPrev" aria-label="Previous">‹</button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="nav r" id="lbNext" aria-label="Next">›</button>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="assets/vendor/three.min.js" defer></script>
+<script src="script.js" defer></script>
+</body>
+</html>
