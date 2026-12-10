@@ -113,12 +113,14 @@ h3{font:500 1.3rem var(--serif);color:#e3d6ff}.sub{color:var(--mut);margin-botto
 .wtabs{display:flex;gap:.5rem;justify-content:center;padding:0 var(--pad);margin-bottom:1rem;flex-wrap:wrap}
 .wtabs button{font:600 .95rem var(--sans);color:var(--txt);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:.55rem 1rem;min-height:44px;cursor:pointer;transition:all .3s}
 .wtabs button span{margin-right:.35rem}
+.wtabs button img{width:24px;height:24px;object-fit:cover;border-radius:50%;vertical-align:middle}
 .wtabs button[aria-selected=true]{background:var(--c);color:#1b0f3a;border-color:transparent;box-shadow:0 0 22px var(--c)}
 .wall{gap:14px;padding:.5rem 7vw 1.5rem;scroll-padding:0 7vw;scrollbar-width:none;-webkit-overflow-scrolling:touch}.wall::-webkit-scrollbar{display:none}
 .wish{flex:0 0 86vw;max-width:420px;padding:0;overflow:hidden;opacity:.55;transform:scale(.95);transition:opacity .5s,transform .5s;font-family:var(--sans);scroll-snap-stop:always;border-color:color-mix(in srgb,var(--c) 45%,transparent)}
 .wish.on{opacity:1;transform:none}
 .wish header{display:flex;align-items:center;gap:.8rem;padding:.9rem 1.1rem;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 30%,transparent),transparent);border-bottom:1px solid rgba(255,255,255,.1)}
 .wish .av{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--c);font-size:1.6rem;box-shadow:0 0 0 3px rgba(255,255,255,.15)}
+.wish .av img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
 .wish header b{display:block;color:var(--txt);font:600 1.1rem var(--sans);font-style:normal}.wish header small{color:var(--mut)}
 .wish .bub{display:flex;flex-direction:column;gap:.55rem;padding:1rem 1rem .4rem}
 .wish .bub p{margin:0;background:rgba(255,255,255,.1);padding:.7rem .95rem;border-radius:4px 18px 18px 18px;font-size:1rem;line-height:1.5;max-width:94%;opacity:0;transform:translateY(12px)}

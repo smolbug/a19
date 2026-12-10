@@ -43,12 +43,12 @@ const CONFIG = {
   stickers: ["✨", "🌙", "🌟", "🔥", "💫", "😎", "🎉", "📸", "🌈", "💛"],
   // 💌 Family wishes — written in each person's voice. Swap in their REAL words (voice notes, texts) anytime.
   wishes: [
-    { who: "Papa", role: "Father", emoji: "👨", c: "#4fc3f7",
-      t: ["Beta, I don't say it often, but I watch you grow and my chest fills with pride.", "You started as the little boy who held my finger crossing the road. Now you walk ahead with your own head held high.", "Work hard, stay honest, and never be afraid to fail. Whatever happens, this house is always your home and I am always your biggest supporter.", "Khush raho, aabaad raho. Happy 19th, my son."] },
-    { who: "Mummy", role: "Mother", emoji: "👩", c: "#ff7eb6",
-      t: ["Mera bachcha, mera Anany. 19 saal ho gaye, but to me you are still the baby I rocked to sleep.", "Eat on time, sleep on time, and call me even when you have nothing to say. 😄", "I pray for you every single morning. May God keep every worry away from you and fill your life with happiness.", "You are my greatest blessing. Happy Birthday, jaan. ❤️"] },
-    { who: "Bhaiya", role: "Elder Brother", emoji: "🧑", c: "#f6c453",
-      t: ["Oye mote, 19 already?! Still feels like yesterday I was giving you random punches and then blaming you for starting it.😂", "Jokes aside: I'm proud of you, more than I ever show. You've turned into a really good human.", "Whatever you're chasing, go get it. I've got your back, always. And yes, the treat is on me today.", "Happy Birthday, chhote. Bhai hai na. 🤜🤛"] }
+    { who: "Papa", image: "assets/images/papa.jpg", c: "#4fc3f7",
+      t: ["Beta, pata hi nahi chala kab tu itna bada ho gaya. Tujhe har din kuch naya seekhte aur zindagi mein aage badhte dekhkar dil ko bahut sukoon aur garv milta hai.", "Kal tak tu meri ungli pakad kar chalta tha, aur aaj apne sapnon ki taraf khud kadam badha raha hai. Bas tujhe yunhi aage badhte dekhna chahta hoon.", "Khush raho, aabaad raho. Happy 19th, my son."] },
+    { who: "Mummy", image: "assets/images/mummy.jpg", c: "#ff7eb6",
+      t: ["Mera bachcha, mera Anany. Dekhte hi dekhte 19 saal ho gaye, lekin mere liye tu aaj bhi wahi nanha sa bachcha hai jise main apni god mein lekar sulaya karti thi.", "Har subah Bhagwan se bas yahi dua karti hoon ki teri zindagi khushiyon se bhari rahe, tujhe har kadam par kamyabi mile aur tu hamesha buri nazar se bacha rahe.", "Hamesha hasta-muskurata reh, mera bachcha. Happy Birthday, jaan. ❤️"] },
+    { who: "Bhaiya", image: "assets/images/bhaiya.jpg", c: "#f6c453",
+      t: ["Oye mote, 19 ka ho gaya par abhi bhi akal thodi kam hi aayi hai. 😂 Bachpan se tujhe pareshan karna meri favourite hobby rahi hai aur aage bhi rahegi.", "Lekin jokes apart, I'm genuinely proud of the person you're becoming. Hamesha aise hi rehna.", "Keep chasing your dreams and give life your best shot. "," Happy Birthday, chhote 🤜🤛"] }
   ],
   reasons: ["Your smile changes the whole room.", "You're braver than you think.", "You're loyal to the people you love.", "You keep growing without losing yourself.", "Your curiosity never switches off.", "You make ordinary days brighter.", "You stand up for what's right.", "Your dreams are worth chasing.", "You're stronger than your worst day.", "You make your family complete.", "Your determination is a superpower.", "You care more than you let on.", "Your style is all your own.", "You're allowed to be a work in progress.", "You make people proud without even trying.", "Your future is genuinely exciting.", "You show up for people.", "You're a better human every year.", "You're simply, wonderfully Anany."],
   finale: [
@@ -173,8 +173,8 @@ function renderGallery() {
   $$(".ph button").forEach(b => b.onclick = () => { lastFocus = b; lb.hidden = false; showLb(+b.dataset.i); $("#lbClose").focus(); });
   window.__io && $$(".ph.rv").forEach(el => window.__io.observe(el));
 }
-$("#wall").innerHTML = CONFIG.wishes.map((w, i) => `<article class="wish glass" style="--c:${w.c}" id="wish${i}" aria-label="Wish from ${w.who}"><header><span class="av">${w.emoji}</span><div><b>${w.who}</b><small>${w.role}</small></div></header><div class="bub">${w.t.map(m => `<p>${m}</p>`).join("")}</div><footer>❤️ sent with love</footer></article>`).join("");
-$("#wtabs").innerHTML = CONFIG.wishes.map((w, i) => `<button role="tab" aria-selected="${i === 0}" data-w="${i}" style="--c:${w.c}"><span>${w.emoji}</span>${w.who}</button>`).join("");
+$("#wall").innerHTML = CONFIG.wishes.map((w, i) => `<article class="wish glass" style="--c:${w.c}" id="wish${i}" aria-label="Wish from ${w.who}"><header><span class="av"><img src="${w.image}" alt="${w.who}"></span><div><b>${w.who}</b></div></header><div class="bub">${w.t.map(m => `<p>${m}</p>`).join("")}</div><footer>❤️ sent with love</footer></article>`).join("");
+$("#wtabs").innerHTML = CONFIG.wishes.map((w, i) => `<button role="tab" aria-selected="${i === 0}" data-w="${i}" style="--c:${w.c}"><span><img src="${w.image}" alt=""></span>${w.who}</button>`).join("");
 { const wall = $("#wall"), tabs = $$("#wtabs button"); let wi = 0;
   const mark = i => { wi = i; tabs.forEach((t, k) => t.setAttribute("aria-selected", k === i)); };
   tabs.forEach((t, i) => t.onclick = () => { mark(i); wall.children[i].scrollIntoView({ behavior: RM ? "auto" : "smooth", inline: "center", block: "nearest" }); });
@@ -287,13 +287,13 @@ function build3D() {
     } catch (e) { toast("Mic not available. Tap the candles instead!"); }
   };
   // camera + gestures
-  let rotY = .5, vel = RM ? 0 : .004, el = .3, dist = 11, base = 11, moved = 0, pinch = 0; const pts = new Map(), ray = new THREE.Raycaster(), v2 = new THREE.Vector2();
+  let rotY = .5, vel = RM ? 0 : -.004, el = .3, dist = 11, base = 11, moved = 0, pinch = 0; const pts = new Map(), ray = new THREE.Raycaster(), v2 = new THREE.Vector2();
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   cv.addEventListener("pointerdown", e => { cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = 0; pinch = 0; });
   cv.addEventListener("pointermove", e => {
     const p = pts.get(e.pointerId); if (!p) return; const dx = e.clientX - p.x, dy = e.clientY - p.y; moved += Math.abs(dx) + Math.abs(dy);
     if (pts.size === 2) { const o = [...pts.values()].find(q => q !== p), d0 = Math.hypot(p.x - o.x, p.y - o.y), d1 = Math.hypot(e.clientX - o.x, e.clientY - o.y); dist = clamp(dist * d0 / d1, base * .6, base * 1.4); }
-    else { rotY += dx * .008; vel = dx * .008; if (e.pointerType === "mouse") el = clamp(el + dy * .004, .05, .75); }
+    else { rotY -= dx * .008; vel = -dx * .008; if (e.pointerType === "mouse") el = clamp(el + dy * .004, .05, .75); }
     p.x = e.clientX; p.y = e.clientY;
   });
   const up = e => { const was = pts.size; pts.delete(e.pointerId); if (was === 1 && moved < 8 && e.type === "pointerup") { const r = cv.getBoundingClientRect(); v2.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(v2, cam); const h = ray.intersectObjects(hits.filter((_, i) => candles[i].on))[0]; if (h) { sfx("puff"); blowOne(h.object.userData.i); } } };
@@ -305,7 +305,7 @@ function build3D() {
   let vis = false, on = false; const clk = new THREE.Clock();
   function frame() {
     if (!vis) return on = false; requestAnimationFrame(frame); const t = clk.getElapsedTime();
-    if (!pts.size) { rotY += vel; vel += (RM ? 0 : .003 - vel) * .03; } cake.rotation.y = rotY;
+    if (!pts.size) { rotY += vel; vel += (RM ? 0 : -.003 - vel) * .03; } cake.rotation.y = rotY;
     cam.position.set(0, 2 + dist * Math.sin(el), dist * Math.cos(el)); cam.lookAt(0, 1.9, 0);
     let fl = 0; candles.forEach((c, i) => { if (!c.on) return; const k = 1 + .12 * Math.sin(t * 14 + i * 1.7) + .06 * Math.sin(t * 31 + i); c.f.scale.set(1 / k * .95 + .05, k, 1); c.f.position.x = .012 * Math.sin(t * 9 + i); c.sprite.material.opacity = .75 + .2 * Math.sin(t * 9 + i); fl++; });
     glow.intensity = .15 + 1.5 * fl / 19 + (fl ? .15 * Math.sin(t * 12) : 0); dust.rotation.y = t * .03;
