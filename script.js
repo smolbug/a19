@@ -279,7 +279,7 @@ function build3D() {
   function done() { sfx("win"); const r = stage.getBoundingClientRect(); confetti(r.left + r.width / 2, r.top + r.height / 3, 180); [0, 450, 900, 1350].forEach(t => setTimeout(firework, t)); toast("🎉 Happy Birthday, Anany!"); partyPopper(2); $("#blowAll").hidden = $("#mic").hidden = true; $("#replay").hidden = $("#relight").hidden = false; setTimeout(openFinale, 2200); }
   const blowAll = () => { sfx("puff"); candles.forEach((c, i) => c.on && setTimeout(() => blowOne(i), i * 90)); };
   $("#blowAll").onclick = blowAll;
-  $("#relight").onclick = () => { candles.forEach(c => { c.on = true; c.f.visible = true; }); left = 19; label(); $("#blowAll").hidden = $("#mic").hidden = false; $("#replay").hidden = $("#relight").hidden = true; closeFin(); };
+  $("#relight").onclick = () => { candles.forEach(c => { c.on = true; c.f.visible = true; }); left = 19; label(); $("#mic").hidden = false; $("#replay").hidden = $("#relight").hidden = true; closeFin(); };
   $("#mic").onclick = async () => {
     try {
       const st = await navigator.mediaDevices.getUserMedia({ audio: true }), ac = new (window.AudioContext || window.webkitAudioContext)(), an = ac.createAnalyser(); an.fftSize = 512; ac.createMediaStreamSource(st).connect(an); const buf = new Uint8Array(an.fftSize); toast("🎤 Now blow on your mic!");
@@ -331,7 +331,7 @@ function fallback2D() {
   const label = () => $("#candleCount").textContent = left ? `${left} candle${left > 1 ? "s" : ""} to go` : "All 19 out. Your wish is on its way! 🌟";
   const blow = i => { if (!on[i]) return; on[i] = false; left--; label(); sfx("puff"); const [px, py] = cp(i); sm.push({ x: px, y: py - 20, l: 1 }); if (!left) { sfx("win"); const r = stage.getBoundingClientRect(); confetti(r.left + r.width / 2, r.top + r.height / 3, 180); [0, 450, 900].forEach(t => setTimeout(firework, t)); partyPopper(2); toast("🎉 Happy Birthday, Anany!"); $("#blowAll").hidden = true; $("#replay").hidden = $("#relight").hidden = false; setTimeout(openFinale, 2200); } };
   $("#blowAll").onclick = () => { sfx("puff"); on.forEach((o, i) => o && setTimeout(() => blow(i), i * 90)); };
-  $("#relight").onclick = () => { on.fill(true); left = 19; label(); $("#blowAll").hidden = false; $("#replay").hidden = $("#relight").hidden = true; closeFin(); };
+  $("#relight").onclick = () => { on.fill(true); left = 19; label(); $("#replay").hidden = $("#relight").hidden = true; closeFin(); };
   cv.addEventListener("pointerup", e => { const r = cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top; let b = -1, bd = 26; on.forEach((o, i) => { if (!o) return; const [cx, cy] = cp(i), d = Math.hypot(px - cx, py - cy + 14); if (d < bd) { bd = d; b = i; } }); if (b >= 0) blow(b); });
   new IntersectionObserver(es => vis = es[0].isIntersecting).observe(stage);
   const cols = ["#ff7eb6", "#ffe9a8", "#9bd7ff", "#c58bff"];
